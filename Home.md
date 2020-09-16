@@ -26,7 +26,9 @@ Welcome to the nn.based.intersection.classficator wiki!
 
 ---
 
-Learning scheme.
+# Learning schemes
+
+## Teacher / Student
 
 To train the student-teacher network(s) configuration we created the following data loaders.
 * teacher_tripletloss: this data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). These OGs corresponds to those frames that are closer than 20 meters from an intersection center. The dataloader retrieves the ground truth labels corresponding to the retrieved OGs.
