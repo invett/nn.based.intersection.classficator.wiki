@@ -23,3 +23,56 @@ Welcome to the nn.based.intersection.classficator wiki!
 </tr>
 </tbody>
 </table>
+
+---
+
+Learning scheme.
+
+To train the student-teacher network(s) configuration we created the following data loaders.
+* teacher_tripletloss: this data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). These OGs corresponds to those frames that are closer than 20 meters from an intersection center. The dataloader retrieves the ground truth labels corresponding to the retrieved OGs.
+
+```
+sample = {'anchor': anchor_image, 
+          'positive': positive_image, 
+          'negative': negative_image,     
+          'label_anchor': anchor_type, 
+          'label_positive': positive_item[2],        # [2] is the type 
+          'label_negative': negative_item[2],        # [2] is the type                              
+          'filename_anchor': self.osm_data[idx][0],  # [0] is the filename                    
+          'filename_positive': positive_item[0], 
+          'filename_negative': negative_item[0],       
+          'ground_truth_image': ground_truth_img,    # for debugging purposes                   
+          'anchor_oxts_lat': self.osm_data[idx][4],  # [4] lat                                
+          'anchor_oxts_lon': self.osm_data[idx][5],  # [5] lon                                
+          'positive_oxts_lat': positive_item[4],     # [4] lat                                   
+          'positive_oxts_lon': positive_item[5],     # [5] lon                                   
+          'negative_oxts_lat': negative_item[4],     # [4] lat                                   
+          'negative_oxts_lon': negative_item[5]      # [5] lon                                    
+          }                                                                                   
+```
+
+In the following image 
+
+* Anchor: this is generated from OSM data and the LAT/LON coordinates stored in the KITTI-OXTS files. The ground truth of this intersection, as stored in the GROUND TRUTH file, is shown in the last box.
+* Positive: using the ground truth of the anchor, a similar intersection is identified.
+* Negative: in a similar way, a negative is identified.
+
+Please notice that this elements are occupancy grids without "injected noise", as the following:
+
+<img src="https://user-images.githubusercontent.com/3965650/93356219-34c25300-f83f-11ea-95aa-c4376db33e78.png" width="400">
+
+* teacher_tripletloss_generated: The number of elements in the ground truth is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. 
+Similarly to the teacher_tripletloss data loader, here we "randomly generate" a list of N# elements. The list contains numbers in range 0-7 only. Then, in the getitem method, we create the three OG images sampling from the intersection model. The generator has the following parameters (per instance, even though you can change them runtime with the getter/setter method; this should be useful in order to increase the randomness/deviation of the intersection from the canonical intersection shape).
+
+```
+* elements=1000,   how many elements the dataset contains
+* rnd_width=2.0,   the size of each road/branch will be increased/decreased depending on uniform(-rnd_width, rnd_width)
+* rnd_angle=0.4,   the angle between road/branches will be increased/decreased depending on uniform(-rnd_width, rnd_width)
+* rnd_spatial=9.0, intersection center randomness to add to  xx = 15.0 + uniform(-rnd_spatial, rnd_spatial) and 
+                   y = 0.0 + uniform(-rnd_spatial, rnd_spatial)
+* noise=True,      we can add noise to the generated intersection; the idea is to have occupancy grids that can be then 
+                   compared to the actual BEVs in which the density of the points along the longitudinal axis decrease
+* transform=None,  no transform will be used here.
+```
+
+<img src="https://user-images.githubusercontent.com/3965650/93359855-56bdd480-f843-11ea-868a-bcd0d32620c3.png" width="300">
