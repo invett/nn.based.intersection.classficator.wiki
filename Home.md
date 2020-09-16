@@ -28,7 +28,19 @@ Welcome to the nn.based.intersection.classficator wiki!
 
 # Learning schemes
 
-## Teacher / Student
+
+## Direct classification of BEV
+<img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="200">
+
+We first tried to directly classify the images resulting from the ALVARO network and the AANET output, i.e., a birth eye view (BEV) of the intersection area, masked with the points labelled as 'road'. Beside the many efforts, including different network configurations and different parameterizations, the results were not satisfying. In this process we evaluated the following networks:
+
+* resnet-18
+* resnet-101
+* ALVARO ESCRIBIMOS ALGO DE LO QUE HICIMOS? 
+
+After this, we decided to try new approaches described in [issue 10](https://github.com/invett/nn.based.intersection.classficator/issues/10)
+
+## Teacher / Student with TRIPLET LOSS
 
 To train the student-teacher network(s) configuration we created the following data loaders.
 * teacher_tripletloss: this data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). These OGs corresponds to those frames that are closer than 20 meters from an intersection center. The dataloader retrieves the ground truth labels corresponding to the retrieved OGs.
