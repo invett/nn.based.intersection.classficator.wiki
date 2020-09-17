@@ -46,6 +46,8 @@ After this, we decided to try new approaches described in [issue 10](https://git
 
 ## Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)
 
+### Software
+
 To train the student-teacher network(s) configuration we created the following data loaders.
 * teacher_tripletloss: this data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). These OGs corresponds to those frames that are closer than 20 meters from an intersection center. The dataloader retrieves the ground truth labels corresponding to the retrieved OGs.
 
@@ -94,3 +96,9 @@ Similarly to the teacher_tripletloss data loader, here we "randomly generate" a 
 ```
 
 <img src="https://user-images.githubusercontent.com/3965650/93359855-56bdd480-f843-11ea-868a-bcd0d32620c3.png" width="300">
+
+### Training Procedure
+
+Here we describe what we've done for training
+
+https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7
