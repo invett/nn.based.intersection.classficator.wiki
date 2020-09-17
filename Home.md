@@ -1,5 +1,6 @@
 Welcome to the nn.based.intersection.classficator wiki!
 
+The idea of this project is to assess the generalization capabilities of modern deep learning networks in the context of road intersection classification. The goal is to understand the typology of intersections in front of vehicle, aiming at support a wide range of advanced driving assistance systems (ADAS) as well as self-driving algorithms, with can greatly benefit for many sub-task such as localization purposes.
 
 <table>
 <tbody>
@@ -28,6 +29,7 @@ Welcome to the nn.based.intersection.classficator wiki!
 
 # Learning schemes
 
+We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts.
 
 ## Direct classification of BEV
 <img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="200">
