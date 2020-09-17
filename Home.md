@@ -31,6 +31,15 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 
 ---
 
+#  Acronyms 
+
+* **OG** : Occupancy Grid
+* **OSM** : OpenStreetMap
+* **GENERATE-OSM-OG** : las que sacamos aleatoriamente
+* **REAL-OSM-OG** : esas que salen de OpenStreetMap + posicion de KITTI
+
+---
+
 # Learning schemes
 
 We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts.
