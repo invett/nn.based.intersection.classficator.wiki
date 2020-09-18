@@ -122,4 +122,7 @@ Similarly to the teacher_tripletloss data loader, here we "randomly generate" a 
 
 Here we describe what we've done for training
 
-https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7
+#### Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)
+
+* We first trained the teacher network using the OSM-GENERATE-OSM-OG [wandb experiment](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7)
+* We then tested it on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"
