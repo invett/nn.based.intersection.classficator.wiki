@@ -4,9 +4,13 @@ The idea of this project is to assess the generalization capabilities of modern 
 
 Following our previous works in this field, i.e., Visual [An online probabilistic road intersection detector](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=7989030) and [Localization at Intersections with Digital](https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=8794413) and the segmentation capabilities of our 3D-DEEP network, we propose to identify the following intersection topologies. Beside the limitation on the seven classes, this allows us to compare the improvements with respect the previous state of the art, yet paving the way to for further investigation for other kind of intersection configuration (roundabouts and so on, cite Carla approach).
 
+The following picture depicts the underlying idea of our work.
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/93581270-3441cd80-f9a1-11ea-89d4-dd1776e04584.png" width="600">
+</p>
 In this work, we used ten sequences of the well-known KITTI dataset, choosing from challenging sequences that includes all the seven different road configurations shown in the picture below.
 
-<table>
+<table align="center">
 <tbody>
 <tr>
 <td style="text-align: center;"><img class="size-full wp-image-3494 aligncenter" src="https://www.ira.disco.unimib.it/wp-content/uploads/sites/22/type_0.png" alt="type_0" width="55" height="56" /></td>
