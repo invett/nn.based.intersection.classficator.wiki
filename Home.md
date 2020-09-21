@@ -86,11 +86,11 @@ and for each folder, the sub-structure is:
 alvaromask | bev | image_02 | image_03 | OSM 
 </p
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/93783006-85fd8880-fc2b-11ea-9b00-fb9a620fff81.png" height="100">
-<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" height="100">
-<img src="https://user-images.githubusercontent.com/3965650/93783100-9f063980-fc2b-11ea-8481-f6fb3c77519e.png" height="100">
-<img src="https://user-images.githubusercontent.com/3965650/93783131-a7f70b00-fc2b-11ea-9126-b09e24f3268a.png" height="100">
-<img src="https://user-images.githubusercontent.com/3965650/93783173-b513fa00-fc2b-11ea-8bea-1bc94798e437.png" height="100">
+<img src="https://user-images.githubusercontent.com/3965650/93783006-85fd8880-fc2b-11ea-9b00-fb9a620fff81.png" height="60">
+<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" height="60">
+<img src="https://user-images.githubusercontent.com/3965650/93783100-9f063980-fc2b-11ea-8481-f6fb3c77519e.png" height="60">
+<img src="https://user-images.githubusercontent.com/3965650/93783131-a7f70b00-fc2b-11ea-9126-b09e24f3268a.png" height="60">
+<img src="https://user-images.githubusercontent.com/3965650/93783173-b513fa00-fc2b-11ea-8bea-1bc94798e437.png" height="60">
 </p>
 
 ## Generated dataset
