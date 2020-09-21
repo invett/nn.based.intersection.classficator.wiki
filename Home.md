@@ -84,7 +84,7 @@ and for each folder, the sub-structure is:
 
 <p align="center">
 alvaromask | bev | image_02 | image_03 | OSM 
-</p
+</p>
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93783006-85fd8880-fc2b-11ea-9b00-fb9a620fff81.png" height="60">
