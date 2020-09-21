@@ -119,6 +119,7 @@ Similarly to the teacher_tripletloss data loader, here we "randomly generate" a 
 <img src="https://user-images.githubusercontent.com/3965650/93359855-56bdd480-f843-11ea-868a-bcd0d32620c3.png" width="300"> 
 
 Same with "Anchor | Positive | Negative | GT | Canonical"
+
 <img src="https://user-images.githubusercontent.com/3965650/93747166-98110400-fbf6-11ea-98a6-56b28ddce200.png" width="300">
 
 ### Training Procedure
