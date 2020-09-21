@@ -44,6 +44,97 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 
 ---
 
+# Dataset
+
+## Standard dataset
+
+Standard dataset containing 
+
+Images are saved in **/home/malvaro/Documentos/DualBiSeNet/data_raw**
+```
+/home/malvaro/Documentos/DualBiSeNet/data_raw
+├── mkdir 2011_09_30_drive_0018_sync
+├── mkdir 2011_09_30_drive_0020_sync
+├── mkdir 2011_09_30_drive_0027_sync
+├── mkdir 2011_09_30_drive_0028_sync
+├── mkdir 2011_09_30_drive_0033_sync
+├── mkdir 2011_09_30_drive_0034_sync
+├── mkdir 2011_10_03_drive_0027_sync
+└── mkdir 2011_10_03_drive_0034_sync
+```
+
+and for each folder, the sub-structure is:
+
+```
+├── 2011_09_30_drive_0018_sync
+│   ├── altdiff
+│   ├── alvaromask
+│   ├── bev
+│   ├── image_02
+│   ├── image_03
+│   ├── left -> image_02
+│   ├── OSM
+│   ├── OSM_TYPES
+│   ├── oxts
+│   │   └── data
+│   ├── pred
+│   └── right -> image_03
+
+```
+
+<p align="center">
+alvaromask | bev | image_02 | image_03 | OSM 
+</p
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/93783006-85fd8880-fc2b-11ea-9b00-fb9a620fff81.png" height="100">
+<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" height="100">
+<img src="https://user-images.githubusercontent.com/3965650/93783100-9f063980-fc2b-11ea-8481-f6fb3c77519e.png" height="100">
+<img src="https://user-images.githubusercontent.com/3965650/93783131-a7f70b00-fc2b-11ea-9126-b09e24f3268a.png" height="100">
+<img src="https://user-images.githubusercontent.com/3965650/93783173-b513fa00-fc2b-11ea-8bea-1bc94798e437.png" height="100">
+</p>
+
+## Generated dataset
+Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. For example, for each intersection we have:
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/93782005-51d59800-fc2a-11ea-801d-63cedfabe130.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782024-57cb7900-fc2a-11ea-93bf-543e81b39c43.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782032-5bf79680-fc2a-11ea-830d-8dd8f20b943d.png" width="100"> 
+</p>
+
+representing all the same intersection. The json looks like the following:
+
+```
+{"label": 3, 
+"random_Tx": 1.7707240855972204, 
+"random_Ty": 1.062781057344313, 
+"random_Tz": 0.3012331042687739, 
+"random_Rx": 1.404327135460766, 
+"random_Ry": 2.6811639810346044, 
+"random_Rz": 1.1197293956636485, 
+"starting_points": 62152, 
+"remaining_points": 62152,
+"mirrored": true, 
+"debug": true, 
+"path": "/home/malvaro/Documentos/DualBiSeNet/data_raw_bev", 
+"bev_path_filename": "/home/malvaro/Documentos/DualBiSeNet/data_raw_bev/2011_09_30_drive_0020_sync/0000000031.002.png"}
+```
+
+Images are saved in **/home/malvaro/Documentos/DualBiSeNet/data_raw_bev**
+
+```
+/home/malvaro/Documentos/DualBiSeNet/data_raw_bev
+.
+├── 2011_09_30_drive_0018_sync
+├── 2011_09_30_drive_0020_sync
+├── 2011_09_30_drive_0027_sync
+├── 2011_09_30_drive_0028_sync
+├── 2011_09_30_drive_0033_sync
+├── 2011_09_30_drive_0034_sync
+├── 2011_10_03_drive_0027_sync
+└── 2011_10_03_drive_0034_sync
+```
+
+---
+
 # Learning schemes
 
 We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts.
