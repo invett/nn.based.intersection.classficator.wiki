@@ -101,8 +101,6 @@ alvaromask | bev | image_02 | image_03 | OSM
 </p>
 
 ## Generated dataset 
-
-Dataloader: #fromGeneratedDataset
 Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. For example, for each intersection we have:
 
 <p align="center">
