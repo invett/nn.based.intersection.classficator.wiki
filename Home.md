@@ -100,7 +100,7 @@ alvaromask | bev | image_02 | image_03 | OSM
 <img src="https://user-images.githubusercontent.com/3965650/93783173-b513fa00-fc2b-11ea-8bea-1bc94798e437.png" height="60">
 </p>
 
-## Generated dataset
+## Generated dataset (fromGeneratedDataset dataloader)
 Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. For example, for each intersection we have:
 
 <p align="center">
@@ -231,4 +231,4 @@ Here we describe what we've done for training
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
 
 ##### Student
-* gigi
+* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset] dataloader. 
