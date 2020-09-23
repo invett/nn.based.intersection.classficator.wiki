@@ -242,6 +242,6 @@ sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
 ```
 
 <img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" width="200">
-<img src="https://user-images.githubusercontent.com/3965650/93986197-4d25f680-fd86-11ea-9e76-0ddd8e0a0548.png" width="200">
+<img src="https://user-images.githubusercontent.com/3965650/93987598-0df8a500-fd88-11ea-8463-a1375bdb56c7.png" width="200">
 
 Then, for each of the images we generate the embeddings using the _teacher-network_ for the 'data' key, and the _student-network_ for the 'generated_osm' key. The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
