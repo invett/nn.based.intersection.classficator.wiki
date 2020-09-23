@@ -234,7 +234,7 @@ Here we describe what we've done for training
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
 
 ##### Student
-* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The dataloader will call **test_crossing_pose** during its __getitem__ method, returing a python-dictionary with the following keys:
+* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returing a python-dictionary with the following keys:
 ```
 sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
           'label': bev_label,                 --> the LABEL, 0-6
