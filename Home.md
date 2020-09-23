@@ -234,9 +234,14 @@ Here we describe what we've done for training
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
 
 ##### Student
-* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The dataloader will call **test_crossing_pose** during its __getitem__ method, returing a set with
+* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The dataloader will call **test_crossing_pose** during its __getitem__ method, returing a python-dictionary with the following keys:
 ```
-sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV 
+sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
           'label': bev_label,                 --> the LABEL, 0-6
           'generated_osm': generated_osm[0]}  --> on-the-fly GENERATED-OSM-OG (0-6) with noise
 ```
+
+<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" width="200">
+<img src="https://user-images.githubusercontent.com/3965650/93986197-4d25f680-fd86-11ea-9e76-0ddd8e0a0548.png" width="200">
+
+Then, for each of the images we generate the embeddings using the _teacher-network_ for the 'data' key, and the _student-network_ for the 'generated_osm' key. The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
