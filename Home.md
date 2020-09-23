@@ -247,3 +247,5 @@ sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
 </p>
 
 Then, for each of the images we generate the embeddings using the _teacher-network_ for the 'data' key, and the _student-network_ for the 'generated_osm' key. The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
+
+The first student network train is recorded in [generous-snow-151](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/lt9y3ox3) wandb-experiment.
