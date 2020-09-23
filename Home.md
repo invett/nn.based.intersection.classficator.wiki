@@ -43,6 +43,9 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 
 #  Acronyms 
 
+* **ALVAROMASK** : results of 3D-DEEP on KITTI image_02 frames
+* **CAMERA-BEV** : result of alvaromask + aanet
+* **AUGMENTED-CAMERA-BEV** : the set of CAMERA-BEV that were saved as png+json
 * **OG** : Occupancy Grid
 * **OSM** : OpenStreetMap
 * **GENERATE-OSM-OG** : las que sacamos aleatoriamente
@@ -89,7 +92,7 @@ and for each folder, the sub-structure is:
 ```
 
 <p align="center">
-alvaromask | bev | image_02 | image_03 | OSM 
+alvaromask | CAMERA-BEV | image_02 | image_03 | OSM 
 </p>
 
 <p align="center">
@@ -101,7 +104,7 @@ alvaromask | bev | image_02 | image_03 | OSM
 </p>
 
 ## Generated dataset 
-Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. For example, for each intersection we have:
+Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. We refer to these images as AUGMENTED-CAMERA-BEV. For example, for each intersection we have:
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93782005-51d59800-fc2a-11ea-801d-63cedfabe130.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782024-57cb7900-fc2a-11ea-93bf-543e81b39c43.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782032-5bf79680-fc2a-11ea-830d-8dd8f20b943d.png" width="100"> 
@@ -231,5 +234,9 @@ Here we describe what we've done for training
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
 
 ##### Student
-* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset](#generated-dataset)
-
+* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The dataloader will call **test_crossing_pose** during its __getitem__ method, returing a set with
+```
+sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV 
+          'label': bev_label,                 --> the LABEL, 0-6
+          'generated_osm': generated_osm[0]}  --> on-the-fly GENERATED-OSM-OG (0-6) with noise
+```
