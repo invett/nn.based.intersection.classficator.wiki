@@ -367,7 +367,7 @@ We have two methods to train the student, depending on the type of teacher train
 We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set as follows.
 
 <p align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\mathcal{\small{OSM}}^{\small{BEV}}%20=%20\sum_{i}%20d(\text{teacher}(\text{BEV}),\text{student}(\text{OSM}))">
+<img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}^{\small{OSM}}_{\small{BEV}}%20=%20\sum_{i}%20d(\text{teacher}(\text{BEV}),\text{student}(\text{OSM}))">
 </p>
 
 ##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
