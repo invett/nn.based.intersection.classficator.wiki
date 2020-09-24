@@ -276,6 +276,7 @@ We evaluated different learning paradigms to try to match the intersection topol
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="100">
+<img src="https://user-images.githubusercontent.com/3965650/94174378-7c775900-fe95-11ea-92b0-e0897f07359f.png" width="100">
 </p>
 
 We first tried to directly classify the images resulting from the ALVARO network and the AANET output, i.e., a birth eye view (BEV) of the intersection area, masked with the points labelled as 'road'. Beside the many efforts, including different network configurations and different parameterizations, the results were not satisfying. In this process we evaluated the following networks:
