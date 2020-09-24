@@ -299,7 +299,7 @@ _not yet implemented_
 ## Teacher / Student 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94204252-2e784a80-fec1-11ea-9a00-296702061ed5.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94207044-10ade400-fec7-11ea-9531-0e3445c9dbd4.png" width="800">
 </p>
 
 <p align="center">
@@ -317,6 +317,8 @@ _not yet implemented_
 This part includes the training of a **TEACHER** network using teacher_tripletloss_generated
 
 ### Teacher with TRIPLET LOSS (OSM - OSM - OSM)
+
+The teacher is tested with standard triplets (anchor+positive+negative) and can be validated in the same way or with "canonical" intersection images.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/94206861-b57bf180-fec6-11ea-81dd-34cb76c33798.png" width="600">
