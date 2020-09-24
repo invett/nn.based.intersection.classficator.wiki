@@ -82,6 +82,16 @@ More classic ones:
 
 # Dataset
 
+* [Data Loaders](https://github.com/invett/nn.based.intersection.classficator/wiki#data-loaders)
+  - [Baseline](https://github.com/invett/nn.based.intersection.classficator/wiki#baseline)
+  - [fromAANETandDualBisenet](https://github.com/invett/nn.based.intersection.classficator/wiki#fromAANETandDualBisenet)
+  - [fromGeneratedDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#fromGeneratedDataset)
+  - [teacher_tripletloss](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss)
+  - [teacher_tripletloss_generated](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss_generated)
+  - [TestDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#testdataset)
+* [Standard dataset](https://github.com/invett/nn.based.intersection.classficator/wiki#standard-dataset)
+* [Generated dataset](https://github.com/invett/nn.based.intersection.classficator/wiki#generated-dataset) 
+
 ## Data Loaders
 
 In the following **[ONLINE]** means that the loader creates/transform the images on-the-fly while if **[OFFLINE]** it reads the images from disk.
