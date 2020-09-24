@@ -267,7 +267,8 @@ Images are saved in **/home/malvaro/Documentos/DualBiSeNet/data_raw_bev**
 We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts that are summerized as follows:
 
 * [Direct classification of BEV](#direct-classification-of-bev)
-* [Direct Triplet Loss (OSM - BEV - BEV)](#direct-triplet-loss-osm---bev---bev)
+* [Direct Triplet Loss (OSM - BEV - BEV)](#direct-triplet-loss-osm---bev---bev) **not yet implemented*
+* [Teacher / Student](#teacher--student)
 
 ## Direct classification of BEV
 
@@ -284,6 +285,8 @@ We first tried to directly classify the images resulting from the ALVARO network
 After this, we decided to try new approaches described in [issue 10](https://github.com/invett/nn.based.intersection.classficator/issues/10)
 
 ## Direct Triplet Loss (OSM - BEV - BEV)
+
+_not yet implemented_
 
 ## Teacher / Student 
 
