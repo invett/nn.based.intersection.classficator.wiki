@@ -89,7 +89,7 @@ In the following **[ONLINE]** means that the loader creates/transform the images
 * [OFFLINE] - class [BaseLine](#baseline)
 * [ONLINE]  - class [fromAANETandDualBisenet](#fromAANETandDualBisenet). Used in [Direct classification of BEV](#direct-classification-of-bev). This dataloader uses images from [image_02 + aanet + alvaromask], i.e, [RGB + DEPTH + ROAD_MASK], to generate the CAMERA-BEV
 * [OFFLINE] - class [fromGeneratedDataset](#fromGeneratedDataset)
-* [OFFLINE] - class [teacher_tripletloss](#teacher_tripletloss)
+* [OFFLINE] - class [teacher_tripletloss](#teacher_tripletloss). Input: OpenStreetMap-Files + Ground-Truth (frames_topology.txt) + KITTI-OXTS. Output: TRIPLET
 * [ONLINE]  - class [teacher_tripletloss_generated](#teacher_tripletloss_generated)
 * [OFFLINE] - class [TestDataset](#TestDataset). Used for the dataset *without* data augmentation. 
 
@@ -123,23 +123,29 @@ sample = {'data': bev_image,
 ```
 
 ### teacher_tripletloss
+
+This data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). This means that it READS files contained in the folder downloaded from the IRALAB website and **only** for those filenames (filenames=frame-number) creates the triplets, using the frames_topology.txt info to choose right positive/negative elements.
+
+Notice that the downloaded ground truth contains only the OGs that are closer than 20 meters from an intersection center. 
+
 ```
-sample = {'anchor': anchor_image,
-          'positive': positive_image,
-          'negative': negative_image,
-          'canonical': canonical_image,
-          'label_anchor': anchor_type, 'label_positive': positive_item[2],  # [2] is the type
-          'label_negative': negative_item[2],  # [2] is the type
-          'filename_anchor': self.osm_data[idx][0],  # [0] is the filename
-          'filename_positive': positive_item[0], 'filename_negative': negative_item[0],
-          'ground_truth_image': ground_truth_img,  # for debugging purposes
-          'anchor_oxts_lat': self.osm_data[idx][4],  # [4] lat
-          'anchor_oxts_lon': self.osm_data[idx][5],  # [5] lon
-          'positive_oxts_lat': positive_item[4],  # [4] lat
-          'positive_oxts_lon': positive_item[5],  # [5] lon
-          'negative_oxts_lat': negative_item[4],  # [4] lat
-          'negative_oxts_lon': negative_item[5]  # [5] lon
-          }
+sample = {'anchor': anchor_image, 
+          'positive': positive_image, 
+          'negative': negative_image,     
+          'label_anchor': anchor_type, 
+          'label_positive': positive_item[2],        # [2] is the type 
+          'label_negative': negative_item[2],        # [2] is the type                              
+          'filename_anchor': self.osm_data[idx][0],  # [0] is the filename                    
+          'filename_positive': positive_item[0], 
+          'filename_negative': negative_item[0],       
+          'ground_truth_image': ground_truth_img,    # for debugging purposes                   
+          'anchor_oxts_lat': self.osm_data[idx][4],  # [4] lat                                
+          'anchor_oxts_lon': self.osm_data[idx][5],  # [5] lon                                
+          'positive_oxts_lat': positive_item[4],     # [4] lat                                   
+          'positive_oxts_lon': positive_item[5],     # [5] lon                                   
+          'negative_oxts_lat': negative_item[4],     # [4] lat                                   
+          'negative_oxts_lon': negative_item[5]      # [5] lon                                    
+          }                                                                                   
 ```
 
 ### teacher_tripletloss_generated
@@ -302,30 +308,11 @@ This part includes the training of a **TEACHER** network using teacher_tripletlo
 
 ### Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/94202323-c5db9e80-febd-11ea-8bc8-1af0df6c523d.png" width="300">
+</p>
+
 #### Software
-
-To train the student-teacher network(s) configuration we created the following data loaders.
-* teacher_tripletloss: this data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). These OGs corresponds to those frames that are closer than 20 meters from an intersection center. The dataloader retrieves the ground truth labels corresponding to the retrieved OGs.
-
-```
-sample = {'anchor': anchor_image, 
-          'positive': positive_image, 
-          'negative': negative_image,     
-          'label_anchor': anchor_type, 
-          'label_positive': positive_item[2],        # [2] is the type 
-          'label_negative': negative_item[2],        # [2] is the type                              
-          'filename_anchor': self.osm_data[idx][0],  # [0] is the filename                    
-          'filename_positive': positive_item[0], 
-          'filename_negative': negative_item[0],       
-          'ground_truth_image': ground_truth_img,    # for debugging purposes                   
-          'anchor_oxts_lat': self.osm_data[idx][4],  # [4] lat                                
-          'anchor_oxts_lon': self.osm_data[idx][5],  # [5] lon                                
-          'positive_oxts_lat': positive_item[4],     # [4] lat                                   
-          'positive_oxts_lon': positive_item[5],     # [5] lon                                   
-          'negative_oxts_lat': negative_item[4],     # [4] lat                                   
-          'negative_oxts_lon': negative_item[5]      # [5] lon                                    
-          }                                                                                   
-```
 
 In the following image 
 
