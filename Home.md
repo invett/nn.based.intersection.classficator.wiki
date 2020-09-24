@@ -111,7 +111,10 @@ sample = {'aanet': aanet_image,
 If the dataloader contains the **GenerateNewDataset(...path...) TRANSFORM** (nice trick uh?!) then we save the output to disk.
 
 ### fromGeneratedDataset
-Depending on the *addGeneratedOSM* parameter
+
+This is an **[OFFLINE]** dataloader that loads the AUGMENTED-CAMERA-BEVs. The folder containing these images+jsons is generated using the [generate.bev.dataset.py](#scripts).
+
+Depending on the *addGeneratedOSM* parameter we can have:
 ```
 sample = {'data': bev_image,
           'label': bev_label,
@@ -323,7 +326,7 @@ Based on a RESNET-18 network w/o the last fully-connected layer. The teacher can
 <img src="https://user-images.githubusercontent.com/3965650/94206861-b57bf180-fec6-11ea-81dd-34cb76c33798.png" width="600">
 </p>
 
-#### Software
+---
 
 In the following image 
 
@@ -338,8 +341,8 @@ Please notice that this elements are occupancy grids without "injected noise", a
 </p>
 
 
-* [teacher_tripletloss_generated](#teacher_tripletloss_generated): The number of elements in the ground truth is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. 
-Similarly to the teacher_tripletloss data loader, here we "randomly generate" a list of N# elements. The list contains numbers in range 0-7 only. Then, in the getitem method, we create the three OG images sampling from the intersection model. The generator has the following parameters (per instance, even though you can change them runtime with the getter/setter method; this should be useful in order to increase the randomness/deviation of the intersection from the canonical intersection shape).
+The number of elements in the ground truth, i.e. the intersection in the selected sequences or REAL-OSM-OG, is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. This is the [teacher_tripletloss_generated](#teacher_tripletloss_generated).
+Similarly to the [teacher_tripletloss](#teacher_tripletloss) data loader, here we "randomly generate" a list of N# elements. The list contains numbers in range 0-7 only. Then, in the getitem method, we create the three OG images sampling from the intersection model. The generator has the following parameters (per instance, even though you can change them runtime with the getter/setter method; this should be useful in order to increase the randomness/deviation of the intersection from the canonical intersection shape).
 
 ```
 * elements=1000,   how many elements the dataset contains
