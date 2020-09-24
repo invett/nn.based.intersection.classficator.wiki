@@ -366,7 +366,9 @@ We have two methods to train the student, depending on the type of teacher train
 
 We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set as follows:
 
+<p align="center">
 ![f1]
+</p>
 
 ##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
 
@@ -386,5 +388,4 @@ Then, for each of the images we generate the embeddings using the _teacher-netwo
 
 The first student network train is recorded in [generous-snow-151](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/lt9y3ox3) wandb-experiment. This experiment was stopped after one day due to the slow training process. After 11 epochs the training ended up with 0.9777 Train Accuracy and 0.04423 Train Loss (the validation acc/loss values were corrupted due to a little bug). We then ran a test that is recorded in [astral-pyramid-157](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/3roebn3l) wandb-experiment.
 
-
-[f1]: https://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}^{JE}%20=%20\sum_{i}%20d(\text{teacher}(\text{Bev}),\;\;\;\text{student}(\text{OSM}))
+[f1]: https://chart.apis.google.com/chart?cht=tx&chl=\mathcal{L}^{JE}%20=%20\sum_{i}%20d(\text{teacher}(\text{Bev}), \text{student}(\text{OSM}))
