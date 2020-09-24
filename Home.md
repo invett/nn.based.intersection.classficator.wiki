@@ -294,6 +294,12 @@ _not yet implemented_
 
 ### Teacher / Student with CLASSIFICATION (OSM - CLASSIFICATION)
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/94201655-98422580-febc-11ea-986b-62da8d8a1483.png" width="300">
+</p>
+
+This part includes the training of a **TEACHER** network using teacher_tripletloss_generated
+
 ### Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)
 
 #### Software
@@ -331,7 +337,7 @@ Please notice that this elements are occupancy grids without "injected noise", a
 
 <img src="https://user-images.githubusercontent.com/3965650/93356219-34c25300-f83f-11ea-95aa-c4376db33e78.png" width="400">
 
-* teacher_tripletloss_generated: The number of elements in the ground truth is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. 
+* [teacher_tripletloss_generated](#teacher_tripletloss_generated): The number of elements in the ground truth is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. 
 Similarly to the teacher_tripletloss data loader, here we "randomly generate" a list of N# elements. The list contains numbers in range 0-7 only. Then, in the getitem method, we create the three OG images sampling from the intersection model. The generator has the following parameters (per instance, even though you can change them runtime with the getter/setter method; this should be useful in order to increase the randomness/deviation of the intersection from the canonical intersection shape).
 
 ```
