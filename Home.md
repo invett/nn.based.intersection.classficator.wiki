@@ -249,7 +249,7 @@ alvaromask | CAMERA-BEV | image_02 | image_03 | OSM
 </p>
 
 ## Generated dataset 
-Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing 100 sampled elements for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. We refer to these images as AUGMENTED-CAMERA-BEV. For example, for each intersection we have:
+Using the Standard Dataset in realtime during training generates on-the-fly all the required data (this means creating the BEVs from aanet+alvaroMask). This pipeline makes the training slow. We than saved an augmented dataset containing **100 sampled elements** for each element in the Standard Dataset, along with a json file (for each element) containing the information related to the generation of the intersection type. We refer to these images as AUGMENTED-CAMERA-BEV. For example, for each intersection we have:
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93782005-51d59800-fc2a-11ea-801d-63cedfabe130.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782024-57cb7900-fc2a-11ea-93bf-543e81b39c43.png" width="100"> <img src="https://user-images.githubusercontent.com/3965650/93782032-5bf79680-fc2a-11ea-830d-8dd8f20b943d.png" width="100"> 
