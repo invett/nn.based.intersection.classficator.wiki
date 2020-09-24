@@ -48,7 +48,7 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 * **AUGMENTED-CAMERA-BEV** : the set of CAMERA-BEV that were saved as png+json; jsons contain the *3D-PARAMETERS* used in *fromAANETandDualBisenet*
 * **OG** : Occupancy Grid
 * **OSM** : OpenStreetMap
-* **GENERATE-OSM-OG** : las que sacamos aleatoriamente
+* **GENERATED-OSM-OG** : las que sacamos aleatoriamente
 * **REAL-OSM-OG** : esas que salen de OpenStreetMap + posicion de KITTI
 
 ---
@@ -344,14 +344,33 @@ Same with "Anchor | Positive | Negative | GT | Canonical"
 
 Here we describe what we've done for training
 
-#### Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)
+#### Teacher 
 
-##### Teacher
-* We first trained the **teacher network** using the OSM-GENERATE-OSM-OG. The wandb experiment record is store in [young-firefly-129](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7).
+We propose two types of teacher, a [Teacher Classificator](#teacher-classificator) and a [Teacher with Triplet Loss](#teacher-triplet-loss). Both the teachers are trained from **GENERATED-OSM-OG** (not RGB, not AUGMENTED-CAMERA-BEV).
+
+##### Teacher Classificator 
+
+This is a classic classificator. 
+
+Uses a **GENERATED-OSM-OG + LABEL** to create an embedding.
+
+##### Teacher Triplet Loss
+* We first trained the **teacher network** using the OSM-GENERATE-OSM-OG in the form **ANCHOR+POSITIVE+NEGATIVE** to create an embedding. The wandb experiment record is store in [young-firefly-129](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7).
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
 
-##### Student
-* **Student network** was trained using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returing a python-dictionary with the following keys:
+#### Student
+
+We have two methods to train the student, depending on the type of teacher train, i.e., triplet-loss or classificator. The students are trained over AUGMENTED-CAMERA-BEV images.
+
+##### Student with [Teacher Classificator](#teacher-classificator)
+
+We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set of distance(student[AUGMENTED-CAMERA-BEV], teacher[GENERATED-OSM-OG]).
+
+![f1]
+
+##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
+
+We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returning a python-dictionary with the following keys:
 ```
 sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
           'label': bev_label,                 --> the LABEL, 0-6
@@ -366,3 +385,6 @@ sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
 Then, for each of the images we generate the embeddings using the _teacher-network_ for the 'data' key, and the _student-network_ for the 'generated_osm' key. The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
 
 The first student network train is recorded in [generous-snow-151](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/lt9y3ox3) wandb-experiment. This experiment was stopped after one day due to the slow training process. After 11 epochs the training ended up with 0.9777 Train Accuracy and 0.04423 Train Loss (the validation acc/loss values were corrupted due to a little bug). We then ran a test that is recorded in [astral-pyramid-157](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/3roebn3l) wandb-experiment.
+
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}
