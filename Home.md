@@ -340,6 +340,8 @@ Same with "Anchor | Positive | Negative | GT | Canonical"
 
 <img src="https://user-images.githubusercontent.com/3965650/93747166-98110400-fbf6-11ea-98a6-56b28ddce200.png" width="300">
 
+---
+
 ### Training Procedure
 
 Here we describe what we've done for training
@@ -357,6 +359,8 @@ Uses a **GENERATED-OSM-OG + LABEL** to create an embedding.
 ##### Teacher Triplet Loss
 * We first trained the **teacher network** using the OSM-GENERATE-OSM-OG in the form **ANCHOR+POSITIVE+NEGATIVE** to create an embedding. The wandb experiment record is store in [young-firefly-129](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/25fa5ps7).
 * We then tested the **teacher network** on the REAL-OSM-OG []() to see whether the intersections sampled from our model is representative of the "reality"; one issue that arises is that we test/compare the _Anchor_ with the _Positive_ with the _cosinesimilarity_ function;  since we sampled a _Positive_ item at every iteration, the accuracy value is different for each execution of the test. To limit this anomaly we first added the so-called _Canonical_ match, that is the intersection type with no random error injection to each of the arms values (width/angle/center position). The _Canonical_ is added both to the **teacher_tripletloss** and **teacher_tripletloss_generated** data-loaders.
+
+---
 
 #### Student
 
