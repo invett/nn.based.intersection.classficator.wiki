@@ -303,10 +303,10 @@ _not yet implemented_
 </p>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94206352-87e27880-fec5-11ea-8606-4faa385de3bb.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94206352-87e27880-fec5-11ea-8606-4faa385de3bb.png" width="0">
 </p>
 
-### Teacher / Student with CLASSIFICATION (OSM - CLASSIFICATION) --- CAMBIARE A SOLO TEACHER che lo student è da un'altra parte
+### Teacher with CLASSIFICATION (OSM - CLASSIFICATION)
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/94201655-98422580-febc-11ea-986b-62da8d8a1483.png" width="300">
@@ -314,7 +314,7 @@ _not yet implemented_
 
 This part includes the training of a **TEACHER** network using teacher_tripletloss_generated
 
-### Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM) --- CAMBIARE A SOLO TEACHER che lo student è da un'altra parte
+### Teacher with TRIPLET LOSS (OSM - OSM - OSM)
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/94202323-c5db9e80-febd-11ea-8bc8-1af0df6c523d.png" width="300">
