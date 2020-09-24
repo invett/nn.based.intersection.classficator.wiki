@@ -333,7 +333,10 @@ In the following image
 
 Please notice that this elements are occupancy grids without "injected noise", as the following:
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93356219-34c25300-f83f-11ea-95aa-c4376db33e78.png" width="400">
+</p>
+
 
 * [teacher_tripletloss_generated](#teacher_tripletloss_generated): The number of elements in the ground truth is not sufficient to train any network adequately. To efficiently train a network we propose a new data loader that generates intersection sampling from the ICRA2017/19 model. 
 Similarly to the teacher_tripletloss data loader, here we "randomly generate" a list of N# elements. The list contains numbers in range 0-7 only. Then, in the getitem method, we create the three OG images sampling from the intersection model. The generator has the following parameters (per instance, even though you can change them runtime with the getter/setter method; this should be useful in order to increase the randomness/deviation of the intersection from the canonical intersection shape).
@@ -349,11 +352,15 @@ Similarly to the teacher_tripletloss data loader, here we "randomly generate" a 
 * transform=None,  no transform will be used here.
 ```
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93359855-56bdd480-f843-11ea-868a-bcd0d32620c3.png" width="300"> 
+</p>
 
 Same with "Anchor | Positive | Negative | GT | Canonical"
 
+<p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/93747166-98110400-fbf6-11ea-98a6-56b28ddce200.png" width="300">
+</p>
 
 ---
 
