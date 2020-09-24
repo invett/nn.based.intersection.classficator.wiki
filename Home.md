@@ -264,7 +264,10 @@ Images are saved in **/home/malvaro/Documentos/DualBiSeNet/data_raw_bev**
 
 # Learning schemes
 
-We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts.
+We evaluated different learning paradigms to try to match the intersection topology. This section describes these attempts that are summerized as follows:
+
+* [Direct classification of BEV](#direct-classification-of-bev)
+* [Direct Triplet Loss (OSM - BEV - BEV)](#direct-triplet-loss-osm---bev---bev)
 
 ## Direct classification of BEV
 <img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="200">
@@ -344,9 +347,7 @@ Same with "Anchor | Positive | Negative | GT | Canonical"
 
 ### Training Procedure
 
-Here we describe what we've done for training. Several network configurations/architectures were explored.
-
----
+Here we describe what we've done for training, following what is described in [Learning schemes](#learning-schemes).
 
 #### Teacher 
 
