@@ -100,7 +100,7 @@ sample = {'aanet': aanet_image,
           'image_02': image_02_image,
           'label': gTruth}
 ```
-If the dataloader contains the *GenerateNewDataset(...path...) TRANSFORM* (nice trick uh?!) then we save the output to disk.
+If the dataloader contains the **GenerateNewDataset(...path...) TRANSFORM** (nice trick uh?!) then we save the output to disk.
 
 ### fromGeneratedDataset
 Depending on the *addGeneratedOSM* parameter
