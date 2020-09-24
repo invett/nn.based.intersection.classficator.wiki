@@ -44,8 +44,8 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 #  Acronyms 
 
 * **ALVAROMASK** : results of 3D-DEEP on KITTI image_02 frames
-* **CAMERA-BEV** : result of alvaromask + aanet
-* **AUGMENTED-CAMERA-BEV** : the set of CAMERA-BEV that were saved as png+json
+* **CAMERA-BEV** : created from RGB(image_02) + DEPTH(aanet[image_02+image_03]) + MASK(alvaromask[image_02]) [using fromAANETandDualBisenet]
+* **AUGMENTED-CAMERA-BEV** : the set of CAMERA-BEV that were saved as png+json; jsons contain the *3D-PARAMETERS* used in *fromAANETandDualBisenet*
 * **OG** : Occupancy Grid
 * **OSM** : OpenStreetMap
 * **GENERATE-OSM-OG** : las que sacamos aleatoriamente
@@ -53,7 +53,117 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 
 ---
 
+# Transforms
+
+Interesting yet tricky transforms:
+
+# GenerateNewDataset [PNG writer]: nice trick to save on disk the results of (fromAANETandDualBisenet)[#fromAANETandDualBisenet] dataloader. If the dataloader has this transform on the list, then the output of the ONLINE SAMPLING fromAANETandDualBisenet will be saved.
+# WriteDebugInfoOnNewDataset [JSON writer]: similar to GenerateNewDataset, with this flag will store the parameters used in the ONLINE SAMPLING.
+
+# GenerateBev: data augmentation routine to generate new CAMERA-BEV. Input: RGB+DEPTH+MASK. Output: CAMERA-BEV. Parameters: [maxdistance, decimate, random_Rx_degrees, random_Ry_degrees, random_Rz_degrees, random_Tx_meters, random_Ty_meters, random_Tz_meters, returnPoints]
+
+More classic ones:
+
+# Rescale
+# GrayScale
+# ToTensor
+# Normalize
+# NormalizePretrained
+# Mirror
+
+
+---
+
+# Scripts 
+
+# generate.bev.dataset.py. Used to generate the offline dataset used with (fromGeneratedDataset)[#fromGeneratedDataset] dataloader.
+
+---
+
 # Dataset
+
+## Data Loaders
+
+[ONLINE]  - The loader creates/transform the images on-the-fly.
+[OFFLINE] - The loader reads the images from disk.
+
+* [OFFLINE] - class BaseLine
+* [ONLINE]  - class (fromAANETandDualBisenet)[#fromAANETandDualBisenet]. Used in (Direct classification of BEV)[#direct-classification-of-bev]. This dataloader uses images from [image_02 + aanet + alvaromask], i.e, [RGB + DEPTH + ROAD_MASK], to generate the CAMERA-BEV
+* [OFFLINE] - class (fromGeneratedDataset)[#fromGeneratedDataset]
+* [OFFLINE] - class (teacher_tripletloss)[#teacher_tripletloss]
+* [ONLINE]  - class (teacher_tripletloss_generated)[#teacher_tripletloss_generated]
+* [OFFLINE] - class (TestDataset)[#TestDataset]. Used for the dataset *without* data augmentation. 
+
+### fromAANETandDualBisenet
+```
+sample = {'aanet': aanet_image,
+          'alvaromask': alvaromask_image,
+          'image_02': image_02_image,
+          'label': gTruth}
+```
+If the dataloader contains the *GenerateNewDataset(...path...) TRANSFORM* (nice trick uh?!) then we save the output to disk.
+
+### fromGeneratedDataset
+Depending on the *addGeneratedOSM* parameter
+```
+sample = {'data': bev_image,
+          'label': bev_label,
+          'generated_osm': generated_osm[0]}
+
+sample = {'data': bev_image,
+          'label': bev_label,
+          }
+```
+
+### teacher_tripletloss
+```
+sample = {'anchor': anchor_image,
+          'positive': positive_image,
+          'negative': negative_image,
+          'canonical': canonical_image,
+          'label_anchor': anchor_type, 'label_positive': positive_item[2],  # [2] is the type
+          'label_negative': negative_item[2],  # [2] is the type
+          'filename_anchor': self.osm_data[idx][0],  # [0] is the filename
+          'filename_positive': positive_item[0], 'filename_negative': negative_item[0],
+          'ground_truth_image': ground_truth_img,  # for debugging purposes
+          'anchor_oxts_lat': self.osm_data[idx][4],  # [4] lat
+          'anchor_oxts_lon': self.osm_data[idx][5],  # [5] lon
+          'positive_oxts_lat': positive_item[4],  # [4] lat
+          'positive_oxts_lon': positive_item[5],  # [5] lon
+          'negative_oxts_lat': negative_item[4],  # [4] lat
+          'negative_oxts_lon': negative_item[5]  # [5] lon
+          }
+```
+
+### teacher_tripletloss_generated
+```
+sample = {'anchor': anchor_image[0],  # [0] is the image
+          'positive': positive_image[0],
+          'negative': negative_image[0],
+          'canonical': canonical_image[0],
+          'label_anchor': anchor_type,
+          'label_positive': positive_item[0],  # [0] is the type
+          'label_negative': negative_item[0],  # [0] is the type
+          'ground_truth_image': anchor_image[0],  # for debugging purposes | in this dataloader is = the anchor
+          'anchor_xx': anchor_image[1],  # [1] is the xx coordinate
+          'anchor_yy': anchor_image[2],  # [2] is the yy coordinate
+          'positive_xx': positive_image[1],
+          'positive_yy': positive_image[2],
+          'negative_xx': negative_image[1],
+          'negative_yy': negative_image[2],
+
+          # the following are not used; are here to mantain the compatibility with "teacher_tripletloss" 
+          'filename_anchor': 0, 'filename_positive': 0, 'filename_negative': 0, 'anchor_oxts_lat': 0,
+          'anchor_oxts_lon': 0, 'positive_oxts_lat': 0, 'positive_oxts_lon': 0, 'negative_oxts_lat': 0,
+          'negative_oxts_lon': 0}
+```
+
+### TestDataset
+```
+sample = {'data': image, 
+          'label': gTruth}
+```
+
 
 ## Standard dataset
 
