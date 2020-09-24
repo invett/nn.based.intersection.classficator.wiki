@@ -299,11 +299,11 @@ _not yet implemented_
 ## Teacher / Student 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94204252-2e784a80-fec1-11ea-9a00-296702061ed5.png" width="300">
+<img src="https://user-images.githubusercontent.com/3965650/94204252-2e784a80-fec1-11ea-9a00-296702061ed5.png" width="600">
 </p>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94206352-87e27880-fec5-11ea-8606-4faa385de3bb.png" width="300">
+<img src="https://user-images.githubusercontent.com/3965650/94206352-87e27880-fec5-11ea-8606-4faa385de3bb.png" width="600">
 </p>
 
 ### Teacher / Student with CLASSIFICATION (OSM - CLASSIFICATION) --- CAMBIARE A SOLO TEACHER che lo student è da un'altra parte
