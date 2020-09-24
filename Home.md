@@ -94,7 +94,8 @@ In the following **[ONLINE]** means that the loader creates/transform the images
 * [OFFLINE] - class [TestDataset](#TestDataset). Used for the dataset *without* data augmentation. 
 
 ### BaseLine
-This is the dataloader used to directly use RGB images.
+
+This is an **[OFFLINE]** dataloader. This is the dataloader used to directly use RGB images.
 ```
 sample = {'data': image, 
           'label': gTruth}
@@ -102,6 +103,9 @@ sample = {'data': image,
 
 
 ### fromAANETandDualBisenet
+
+This is an **[ONLINE]** dataloader.
+
 ```
 sample = {'aanet': aanet_image,
           'alvaromask': alvaromask_image,
@@ -112,7 +116,7 @@ If the dataloader contains the **GenerateNewDataset(...path...) TRANSFORM** (nic
 
 ### fromGeneratedDataset
 
-This is an **[OFFLINE]** dataloader that loads the AUGMENTED-CAMERA-BEVs. The folder containing these images+jsons is generated using the [generate.bev.dataset.py](#scripts).
+This is an **[OFFLINE]** dataloader. Loads the AUGMENTED-CAMERA-BEVs. The folder containing these images+jsons is generated using the [generate.bev.dataset.py](#scripts).
 
 Depending on the *addGeneratedOSM* parameter we can have:
 ```
@@ -127,7 +131,7 @@ sample = {'data': bev_image,
 
 ### teacher_tripletloss
 
-This data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). This means that it READS files contained in the folder downloaded from the IRALAB website and **only** for those filenames (filenames=frame-number) creates the triplets, using the frames_topology.txt info to choose right positive/negative elements.
+This is an **[OFFLINE]** dataloader. This data loader uses OpenStreetMap files (namely the .osm), the GT file (frames_topology.txt) and the associated OXTS files to create a triplet that contains the following items. Please note the data loader uses the pre-processed filenames containing the ground truth images, i.e., the ground truth OGs (occupancy grids as called in the ICRA2017/19 projects by Ballardini/Cattaneo). This means that it READS files contained in the folder downloaded from the IRALAB website and **only** for those filenames (filenames=frame-number) creates the triplets, using the frames_topology.txt info to choose right positive/negative elements.
 
 Notice that the downloaded ground truth contains only the OGs that are closer than 20 meters from an intersection center. 
 
@@ -152,6 +156,9 @@ sample = {'anchor': anchor_image,
 ```
 
 ### teacher_tripletloss_generated
+
+This is an **[ONLINE]** dataloader.
+
 ```
 sample = {'anchor': anchor_image[0],  # [0] is the image
           'positive': positive_image[0],
@@ -175,6 +182,8 @@ sample = {'anchor': anchor_image[0],  # [0] is the image
 ```
 
 ### TestDataset
+
+This is an **[OFFLINE]** dataloader.
 ```
 sample = {'data': image, 
           'label': gTruth}
