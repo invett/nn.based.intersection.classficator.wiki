@@ -76,7 +76,7 @@ More classic ones:
 
 # Scripts 
 
-* **generate.bev.dataset.py**: used to generate the offline dataset used with (fromGeneratedDataset)[#fromGeneratedDataset] dataloader.
+* **generate.bev.dataset.py**: used to generate the offline dataset used with [fromGeneratedDataset](#fromGeneratedDataset) dataloader.
 
 ---
 
