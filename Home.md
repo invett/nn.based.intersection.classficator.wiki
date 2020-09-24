@@ -299,7 +299,7 @@ _not yet implemented_
 ## Teacher / Student 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94207044-10ade400-fec7-11ea-9531-0e3445c9dbd4.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94207580-296ac980-fec8-11ea-9406-15365633af2d.png" width="800">
 </p>
 
 <p align="center">
