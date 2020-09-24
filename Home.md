@@ -397,6 +397,10 @@ We trained our student using one **teacher embedding** originated from the [from
 <img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}^{\small{OSM}}_{\small{BEV}}%20=%20\sum_{i}%20d(\text{teacher}(\text{BEV}),\text{student}(\text{OSM}))">
 </p>
 
+<p align="center">
+--
+</p>
+
 ##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
 
 We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returning a python-dictionary with the following keys:
