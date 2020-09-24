@@ -310,15 +310,16 @@ _not yet implemented_
 
 ### Teacher with CLASSIFICATION (OSM - CLASSIFICATION)
 
+Generated using the teacher_tripletloss_generated dataloader, it is a general classifier built with a RESNET18 network. 
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/94201655-98422580-febc-11ea-986b-62da8d8a1483.png" width="300">
 </p>
 
-This part includes the training of a **TEACHER** network using teacher_tripletloss_generated
 
 ### Teacher with TRIPLET LOSS (OSM - OSM - OSM)
 
-The teacher is tested with standard triplets (anchor+positive+negative) and can be validated in the same way or with "canonical" intersection images.
+Based on a RESNET-18 network w/o the last fully-connected layer. The teacher can be tested with standard triplets (anchor+positive+negative) or  or with "canonical" intersection images.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/94206861-b57bf180-fec6-11ea-81dd-34cb76c33798.png" width="600">
@@ -380,7 +381,7 @@ Uses a **GENERATED-OSM-OG + LABEL** to create an embedding.
 
 #### Student
 
-We have two methods to train the student, depending on the type of teacher train, i.e., triplet-loss or classificator. The students are trained over AUGMENTED-CAMERA-BEV images.
+We have two methods to train the student, depending on the type of teacher train, i.e., **triplet-loss** or **classificator**. Both student modalities are trained over AUGMENTED-CAMERA-BEV images.
 
 ##### Student with [Teacher Classificator](#teacher-classificator)
 
