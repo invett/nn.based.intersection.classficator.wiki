@@ -84,15 +84,14 @@ More classic ones:
 
 ## Data Loaders
 
-* [ONLINE]  - The loader creates/transform the images on-the-fly.
-* [OFFLINE] - The loader reads the images from disk.
+In the following **[ONLINE]** means that the loader creates/transform the images on-the-fly while if **[OFFLINE]** it reads the images from disk.
 
-* `[OFFLINE] - class BaseLine`
-* `[ONLINE]  - class (fromAANETandDualBisenet)[#fromAANETandDualBisenet]`: Used in (Direct classification of BEV)[#direct-classification-of-bev]. This dataloader uses images from [image_02 + aanet + alvaromask], i.e, [RGB + DEPTH + ROAD_MASK], to generate the CAMERA-BEV
-* [OFFLINE] - class (fromGeneratedDataset)[#fromGeneratedDataset]
-* [OFFLINE] - class (teacher_tripletloss)[#teacher_tripletloss]
-* [ONLINE]  - class (teacher_tripletloss_generated)[#teacher_tripletloss_generated]
-* [OFFLINE] - class (TestDataset)[#TestDataset]. Used for the dataset *without* data augmentation. 
+* [OFFLINE] - class BaseLine
+* [ONLINE]  - class [fromAANETandDualBisenet](#fromAANETandDualBisenet]. Used in [Direct classification of BEV](#direct-classification-of-bev). This dataloader uses images from [image_02 + aanet + alvaromask], i.e, [RGB + DEPTH + ROAD_MASK], to generate the CAMERA-BEV
+* [OFFLINE] - class [fromGeneratedDataset](#fromGeneratedDataset)
+* [OFFLINE] - class [teacher_tripletloss](#teacher_tripletloss)
+* [ONLINE]  - class [teacher_tripletloss_generated](#teacher_tripletloss_generated)
+* [OFFLINE] - class [TestDataset](#TestDataset). Used for the dataset *without* data augmentation. 
 
 ### fromAANETandDualBisenet
 ```
