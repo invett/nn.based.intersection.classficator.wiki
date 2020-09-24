@@ -57,19 +57,19 @@ In this work, we used ten sequences of the well-known KITTI dataset, choosing fr
 
 Interesting yet tricky transforms:
 
-* GenerateNewDataset [PNG writer]: nice trick to save on disk the results of (fromAANETandDualBisenet)[#fromAANETandDualBisenet] dataloader. If the dataloader has this transform on the list, then the output of the ONLINE SAMPLING fromAANETandDualBisenet will be saved.
-* WriteDebugInfoOnNewDataset [JSON writer]: similar to GenerateNewDataset, with this flag will store the parameters used in the ONLINE SAMPLING.
+* *GenerateNewDataset* [PNG writer]: nice trick to save on disk the results of (fromAANETandDualBisenet)[#fromAANETandDualBisenet] dataloader. If the dataloader has this transform on the list, then the output of the ONLINE SAMPLING fromAANETandDualBisenet will be saved.
+* *WriteDebugInfoOnNewDataset* [JSON writer]: similar to GenerateNewDataset, with this flag will store the parameters used in the ONLINE SAMPLING.
 
-* GenerateBev: data augmentation routine to generate new CAMERA-BEV. Input: RGB+DEPTH+MASK. Output: CAMERA-BEV. Parameters: [maxdistance, decimate, random_Rx_degrees, random_Ry_degrees, random_Rz_degrees, random_Tx_meters, random_Ty_meters, random_Tz_meters, returnPoints]
+* *GenerateBev*: data augmentation routine to generate new CAMERA-BEV. Input: RGB+DEPTH+MASK. Output: CAMERA-BEV. Parameters: [maxdistance, decimate, random_Rx_degrees, random_Ry_degrees, random_Rz_degrees, random_Tx_meters, random_Ty_meters, random_Tz_meters, returnPoints]
 
 More classic ones:
 
-* Rescale
-* GrayScale
-* ToTensor
-* Normalize
-* NormalizePretrained
-* Mirror
+* *Rescale*
+* *GrayScale*
+* *ToTensor*
+* *Normalize*
+* *NormalizePretrained*
+* *Mirror*
 
 
 ---
