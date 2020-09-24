@@ -319,7 +319,7 @@ This part includes the training of a **TEACHER** network using teacher_tripletlo
 ### Teacher with TRIPLET LOSS (OSM - OSM - OSM)
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94202323-c5db9e80-febd-11ea-8bc8-1af0df6c523d.png" width="300">
+<img src="https://user-images.githubusercontent.com/3965650/94206861-b57bf180-fec6-11ea-81dd-34cb76c33798.png" width="600">
 </p>
 
 #### Software
