@@ -344,7 +344,9 @@ Same with "Anchor | Positive | Negative | GT | Canonical"
 
 ### Training Procedure
 
-Here we describe what we've done for training
+Here we describe what we've done for training. Several network configurations/architectures were explored.
+
+---
 
 #### Teacher 
 
