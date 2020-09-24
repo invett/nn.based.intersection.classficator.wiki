@@ -385,6 +385,10 @@ We have two methods to train the student, depending on the type of teacher train
 
 **ALVARO, PARA TEST USAMOS [TestDataset](#testdataset) CORRECTO?**
 
+<p align="center">
+--
+</p>
+
 ##### Student with [Teacher Classificator](#teacher-classificator)
 
 We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set as follows.
