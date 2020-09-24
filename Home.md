@@ -366,7 +366,9 @@ We have two methods to train the student, depending on the type of teacher train
 
 We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set as follows:
 
+<p align="center">
 ![f2]
+</p>
 
 ##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
 
