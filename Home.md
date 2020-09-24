@@ -269,6 +269,8 @@ We evaluated different learning paradigms to try to match the intersection topol
 * [Direct classification of BEV](#direct-classification-of-bev)
 * [Direct Triplet Loss (OSM - BEV - BEV)](#direct-triplet-loss-osm---bev---bev) **not yet implemented*
 * [Teacher / Student](#teacher--student)
+** [Teacher / Student with CLASSIFICATION (OSM - CLASSIFICATION)](#teacher--student-with-classification-osm---classification)
+** [Teacher / Student with TRIPLET LOSS (OSM - OSM - OSM)](#teacher--student-with-triplet-loss-osm---osm---osm)
 
 ## Direct classification of BEV
 
