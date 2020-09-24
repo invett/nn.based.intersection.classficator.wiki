@@ -381,7 +381,9 @@ Uses a **GENERATED-OSM-OG + LABEL** to create an embedding.
 
 #### Student
 
-We have two methods to train the student, depending on the type of teacher train, i.e., **triplet-loss** or **classificator**. Both student modalities are trained over AUGMENTED-CAMERA-BEV images. Since both use GENERATED-OSM-OG, both uses [teacher_tripletloss_generated](#teacher_tripletloss_generated) dataloader for training/validation. ALVARO, PARA TEST USAMOS [TestDataset](#testdataset) CORRECTO?
+We have two methods to train the student, depending on the type of teacher train, i.e., **triplet-loss** or **classificator**. Both student modalities are trained over AUGMENTED-CAMERA-BEV images. Since both use GENERATED-OSM-OG, both uses [teacher_tripletloss_generated](#teacher_tripletloss_generated) dataloader for training/validation. 
+
+**ALVARO, PARA TEST USAMOS [TestDataset](#testdataset) CORRECTO?**
 
 ##### Student with [Teacher Classificator](#teacher-classificator)
 
