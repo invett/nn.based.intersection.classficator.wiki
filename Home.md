@@ -359,7 +359,7 @@ Similarly to the teacher_tripletloss data loader, here we "randomly generate" a 
 
 <p align="center">
 Same with "Anchor | Positive | Negative | GT | Canonical"
-</br>
+<br>
 <img src="https://user-images.githubusercontent.com/3965650/93747166-98110400-fbf6-11ea-98a6-56b28ddce200.png" width="300">
 </p>
 
