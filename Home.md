@@ -270,7 +270,10 @@ We evaluated different learning paradigms to try to match the intersection topol
 * [Direct Triplet Loss (OSM - BEV - BEV)](#direct-triplet-loss-osm---bev---bev)
 
 ## Direct classification of BEV
-<img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="200">
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/93363946-3cd2c080-f848-11ea-9e35-f927e3d8dc24.png" width="100">
+</p>
 
 We first tried to directly classify the images resulting from the ALVARO network and the AANET output, i.e., a birth eye view (BEV) of the intersection area, masked with the points labelled as 'road'. Beside the many efforts, including different network configurations and different parameterizations, the results were not satisfying. In this process we evaluated the following networks:
 
