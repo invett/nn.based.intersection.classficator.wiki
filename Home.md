@@ -381,40 +381,38 @@ Uses a **GENERATED-OSM-OG + LABEL** to create an embedding.
 
 #### Student
 
-We have two methods to train the student, depending on the type of teacher train, i.e., **triplet-loss** or **classificator**. Both student modalities are trained over AUGMENTED-CAMERA-BEV images. Since both use GENERATED-OSM-OG, both uses [teacher_tripletloss_generated](#teacher_tripletloss_generated) dataloader for training/validation. 
+We have two methods to train the student, depending on the type of teacher train, 
 
-**ALVARO, PARA TEST USAMOS [TestDataset](#testdataset) CORRECTO?**
+* Student with [Teacher Classificator](#teacher-classificator)
+* Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
 
-<p align="center">
---
-</p>
+Both student modalities are trained over AUGMENTED-CAMERA-BEV images. 
 
-##### Student with [Teacher Classificator](#teacher-classificator)
+Training the student networks require a set of images originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returning a python-dictionary with the following keys:
 
-We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. The Loss function is set as follows.
-
-<p align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}^{\small{OSM}}_{\small{BEV}}%20=%20\sum_{i}%20d(\text{teacher}(\text{BEV}),\text{student}(\text{OSM}))">
-</p>
-
-<p align="center">
---
-</p>
-
-##### Student with [Teacher-Triplet-Loss](#teacher-triplet-loss)
-
-We trained our student using one **teacher embedding** originated from the [fromGeneratedDataset dataloader](#generated-dataset) with the flag **addGeneratedOSM** set TRUE. With this flag, the dataloader will then call **test_crossing_pose** during its __getitem__ method returning a python-dictionary with the following keys:
 ```
 sample = {'data': bev_image,                  --> from the AUGMENTED-CAMERA-BEV
           'label': bev_label,                 --> the LABEL, 0-6
           'generated_osm': generated_osm[0]}  --> on-the-fly GENERATED-OSM-OG (0-6) with noise
 ```
 
+**ALVARO, PARA TEST USAMOS [TestDataset](#testdataset) CORRECTO?**
+
+The two following images are an example of the output of the generarator with the extra **addGeneratedOSM** flag.
+
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" width="150">
-<img src="https://user-images.githubusercontent.com/3965650/93987598-0df8a500-fd88-11ea-8463-a1375bdb56c7.png" width="150">
+<img src="https://user-images.githubusercontent.com/3965650/93783057-944ba480-fc2b-11ea-90e4-3321506aa33d.png" width="100">
+<img src="https://user-images.githubusercontent.com/3965650/93987598-0df8a500-fd88-11ea-8463-a1375bdb56c7.png" width="100">
 </p>
 
-Then, for each of the images we generate the embeddings using the _teacher-network_ for the 'data' key, and the _student-network_ for the 'generated_osm' key. The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
+For each of the images we **generate the embeddings** using 
+* _teacher-network_ with input 'data' key
+* _student-network_ with input 'generated_osm' key. 
+
+The loss function we used is the [CosineEmbeddingLoss](https://pytorch.org/docs/stable/generated/torch.nn.CosineEmbeddingLoss.html#torch.nn.CosineEmbeddingLoss). The accuracy is then calculated with [CosineSimilarity](https://pytorch.org/docs/stable/generated/torch.nn.CosineSimilarity.html) scaled in range [0..1].
+
+<p align="center">
+<img src="https://render.githubusercontent.com/render/math?math=\mathcal{L}^{\small{OSM}}_{\small{BEV}}%20=%20\sum_{i}%20d(\text{teacher}(\text{BEV}),\text{student}(\text{OSM}))">
+</p>
 
 The first student network train is recorded in [generous-snow-151](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/lt9y3ox3) wandb-experiment. This experiment was stopped after one day due to the slow training process. After 11 epochs the training ended up with 0.9777 Train Accuracy and 0.04423 Train Loss (the validation acc/loss values were corrupted due to a little bug). We then ran a test that is recorded in [astral-pyramid-157](https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/3roebn3l) wandb-experiment.
