@@ -323,7 +323,7 @@ _not yet implemented_
 </p>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94206352-87e27880-fec5-11ea-8606-4faa385de3bb.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94246554-2dc0d200-ff1c-11ea-9521-bba9c9c2fe42.png" width="800">
 </p>
 
 ---
