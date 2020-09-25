@@ -83,12 +83,12 @@ More classic ones:
 # Dataset
 
 * [Data Loaders](https://github.com/invett/nn.based.intersection.classficator/wiki#data-loaders)
-  - [Baseline](https://github.com/invett/nn.based.intersection.classficator/wiki#baseline)
-  - [fromAANETandDualBisenet](https://github.com/invett/nn.based.intersection.classficator/wiki#fromAANETandDualBisenet)
-  - [fromGeneratedDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#fromGeneratedDataset)
-  - [teacher_tripletloss](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss)
-  - [teacher_tripletloss_generated](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss_generated)
-  - [TestDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#testdataset)
+  - [Baseline](https://github.com/invett/nn.based.intersection.classficator/wiki#baseline) [OFFLINE]
+  - [fromAANETandDualBisenet](https://github.com/invett/nn.based.intersection.classficator/wiki#fromAANETandDualBisenet) [ONLINE]
+  - [fromGeneratedDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#fromGeneratedDataset) [OFFLINE]
+  - [teacher_tripletloss](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss) [OFFLINE]
+  - [teacher_tripletloss_generated](https://github.com/invett/nn.based.intersection.classficator/wiki#teacher_tripletloss_generated) [ONLINE]
+  - [TestDataset](https://github.com/invett/nn.based.intersection.classficator/wiki#testdataset) [OFFLINE]
 * [Standard dataset](https://github.com/invett/nn.based.intersection.classficator/wiki#standard-dataset)
 * [Generated dataset](https://github.com/invett/nn.based.intersection.classficator/wiki#generated-dataset) 
 
