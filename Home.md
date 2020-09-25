@@ -319,11 +319,11 @@ _not yet implemented_
 ## Teacher / Student 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94207694-78b0fa00-fec8-11ea-850d-ffa8558a0fc6.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94247302-35cd4180-ff1d-11ea-867e-2dc167352040.png" width="800">
 </p>
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/94246554-2dc0d200-ff1c-11ea-9521-bba9c9c2fe42.png" width="800">
+<img src="https://user-images.githubusercontent.com/3965650/94247355-4a113e80-ff1d-11ea-9b18-27f683688af9.png" width="800">
 </p>
 
 ---
