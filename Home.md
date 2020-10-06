@@ -459,3 +459,6 @@ The test results are recorded in [sunny-pine-988] (https://wandb.ai/chiringuito/
 <p align="center">
 <img src="https://user-images.githubusercontent.com/40762766/95224183-aff1a600-07fa-11eb-9e56-0ebfa48d3dde.png" width="750">
 </p>
+
+In this confusion matrix, you can see seven classes for the crossing, despite there are six crossing types. This is because in testing we can only measure the similarity between the real osm and an artificial one generated of the same class. 
+This lack of information has been solved by creating class number seven, which represents the crosses that could not be classified with sufficient reliability. The reliability threshold for the classification is 0.92
