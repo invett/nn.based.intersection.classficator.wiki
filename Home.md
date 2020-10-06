@@ -451,11 +451,11 @@ The first student network train is recorded in [generous-snow-151](https://wandb
 
 Here we describe what we've done for testing, following what is described in [Training procedure](#Training procedure).
 
-## Teacher
+### Teacher
 
 Following to the training described for the teacher network a test is made with the [teacher_tripletloss] (#teacher_tripletloss) dataset, using real OSM images.
 The test results are recorded in [sunny-pine-988] (https://wandb.ai/chiringuito/nn-based-intersection-classficator/runs/3r8vj5iz) wandb-experiment. 
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/40762766/95224183-aff1a600-07fa-11eb-9e56-0ebfa48d3dde.png">
+<img src="https://user-images.githubusercontent.com/40762766/95224183-aff1a600-07fa-11eb-9e56-0ebfa48d3dde.png" width="750">
 </p>
