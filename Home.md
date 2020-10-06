@@ -468,6 +468,4 @@ This lack of information has been solved by creating class number seven, which r
 Within the category teacher/student we have devised three different forms of testing. 
 The first one consists of testing the student network by comparing the features of test images in bird perspective with the features obtained from the teacher network through an osm of the same class as the BEV. (Same as in the training)
 The second, allows us to get rid of the network teacher once the student is trained.  It consists in using an SVM to cluster the features obtained in the training and thus be able to categorize the features obtained from the BEV images of testing from the student network. 
-The third and last one, consists in freezing the weights of the student network, adding a fully connected layer at the end and retraining with the training data until getting the correct categorization of the embeddings that the student network returns once the test images are used. 
-
-Translated with www.DeepL.com/Translator (free version)
+The third and last one consists in freezing the weights of the student network, adding a fully connected layer at the end and retraining with the training data until getting the correct categorization of the embeddings that the student network returns once the test images are used. 
