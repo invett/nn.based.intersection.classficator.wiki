@@ -1,4 +1,4 @@
-h1. To generate the REAL OSM (from kitti)
+# To generate the REAL OSM (from kitti)
 
 ```
 NEEDED:
@@ -39,7 +39,7 @@ to change the filenames
  for i in $( ls *.png ); do alvaroFilename=`echo $i | cut -d '_' -f 2 ` ; mv $i 00000$alvaroFilename; done
 ```
 
-h1. miscellaneous
+# Miscellaneous
 
 ```
 
