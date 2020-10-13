@@ -153,3 +153,17 @@ CUDA_VISIBLE_DEVICES=0 python predict.py \
 --refinement_type hourglass \                                                                                                                                                
 --no_intermediate_supervision
 ```
+
+---
+
+```
+CUDA_VISIBLE_DEVICES=0
+
+while read line; do echo python predict.py \
+--data_dir $line \
+--pretrained_aanet pretrained/aanet+_kitti15-2075aea1.pth \
+--feature_type ganet \
+--feature_pyramid \
+--refinement_type hourglass \
+--no_intermediate_supervision ; done < folders_alvaro.txt
+```
