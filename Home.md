@@ -77,6 +77,7 @@ More classic ones:
 # Scripts 
 
 * **generate.bev.dataset.py**: used to generate the offline dataset used with [fromGeneratedDataset](#fromGeneratedDataset) dataloader.
+* **alvaro_process_all_folders.bash**: used to create the AANET/npz files; uses an input file with the folders to process, in which two folders are needed, 'left' and 'right'; we usually put there symbolic links
 
 ---
 
