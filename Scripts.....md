@@ -1,3 +1,71 @@
+# To generate Q-Matrices 
+
+this matrices are used in ```class GenerateBev(object)```
+
+simulation in python, for kitti360, but we made similar with standard-kitti. taking the values of the two matrices.
+
+```
+import numpy as np
+P_rect_00 = "552.554261 0.000000 682.049453 0.000000 0.000000 552.554261 238.769549 0.000000 0.000000 0.000000 1.000000 0.000000"
+P_rect_01 = "552.554261 0.000000 682.049453 -328.318735 0.000000 552.554261 238.769549 0.000000 0.000000 0.000000 1.000000 0.000000"
+np.array(P_rect_00.strip().split(" ")).astype('float32').reshape(3, -1)
+array([[552.55426,   0.     , 682.04944,   0.     ],
+       [  0.     , 552.55426, 238.76955,   0.     ],
+       [  0.     ,   0.     ,   1.     ,   0.     ]], dtype=float32)
+calib_matrix_1 = np.array(P_rect_00.strip().split(" ")).astype('float32').reshape(3, -1)
+calib_matrix_2 = np.array(P_rect_01.strip().split(" ")).astype('float32').reshape(3, -1)
+
+Tmat = np.array([0.60, 0., 0.])     <<< these are for kitti-360, standard kitti were: Tmat = np.array([0.54, 0., 0.])       
+rev_proj_matrix = np.zeros((4, 4))  <<< these are for kitti-360, standard kitti were: rev_proj_matrix = np.zeros((4, 4)) 
+
+cv2.stereoRectify(cameraMatrix1=cam1, cameraMatrix2=cam2,
+                  distCoeffs1=0, distCoeffs2=0,
+                  imageSize=(376,1408),
+                  R=np.identity(3), T=Tmat,
+                  R1=None, R2=None,
+                  P1=None, P2=None, Q=rev_proj_matrix)
+
+then check rev_proj_matrix
+
+```
+
+376 and 1408 came from:
+
+```
+>>> img_left_color  = cv2.imread("/media/augusto/500GBHECTOR/augusto/kitti360-augusto/1/left/2013_05_28_drive_0002_sync_0000013954.png")
+>>> img_left_color.shape
+(376, 1408, 3)
+>>> img_left_color.shape[:2]
+(376, 1408)
+```
+
+
+this is the perspective.txt found after downloading kitti360
+```
+calib_time: 17-Feb-2016 14:23:48
+corner_dist: 0.100000
+S_00: 1392.000000 512.000000
+K_00: 788.629315 0.000000 687.158398 0.000000 786.382230 317.752196 0.000000 0.000000 0.000000
+D_00: -0.344441 0.141678 0.000414 -0.000222 -0.029608
+R_00: 1.000000 0.000000 0.000000 0.000000 1.000000 0.000000 0.000000 0.000000 1.000000
+T_00: 0.000000 0.000000 0.000000
+S_rect_00: 1408.000000 376.000000
+R_rect_00: 0.999974 -0.007141 -0.000089 0.007141 0.999969 -0.003247 0.000112 0.003247 0.999995
+>>>P_rect_00: 552.554261 0.000000 682.049453 0.000000 0.000000 552.554261 238.769549 0.000000 0.000000 0.000000 1.000000 0.000000
+S_01: 1392.000000 512.000000
+K_01: 785.134093 0.000000 686.437073 0.000000 782.346289 321.352788 0.000000 0.000000 0.000000
+D_01: -0.353195 0.161996 0.000383 -0.000242 -0.041476
+R_01: 0.999837 0.004862 -0.017390 -0.004974 0.999967 -0.006389 0.017358 0.006474 0.999828
+T_01: -0.594052 0.007198 -0.010233
+S_rect_01: 1408.000000 376.000000
+R_rect_01: 0.999778 -0.012115 0.017222 0.012059 0.999922 0.003351 -0.017261 -0.003143 0.999846
+>>>P_rect_01: 552.554261 0.000000 682.049453 -328.318735 0.000000 552.554261 238.769549 0.000000 0.000000 0.000000 1.000000 0.000000
+```
+
+
+```
+
+
 # To generate the REAL OSM (from kitti)
 
 ```
