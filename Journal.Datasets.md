@@ -44,14 +44,36 @@ KITTI-360
 * APOLLOSCAPE
 FROM i7g4 ``/media/RAIDONE/DATASETS/Apolloscapes/Road11/image/GZ20180310B``
 
+[Documentation](http://apolloscape.auto/) Beijing, China
+
+Sequences have huge roads with avenues, too big
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/101793289-e9e66d80-3b05-11eb-8cf9-2c01a2472e41.png" height="400">
+</p>
+
+
 ---
 
 * Argoverse
+
+[STEREO + LIDAR]
+
+65 sequences in the training for [3d tracking task](https://www.argoverse.org/tasks.html) , divided in 4 compressed parts
+
 FROM i7g4 
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train1`` 
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train2``
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train3``
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train4``
+
+Images are from Miami and Pittsburgh
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/101794531-41d1a400-3b07-11eb-8ac7-187c91393edd.png" height="400">
+<img src="https://user-images.githubusercontent.com/3965650/101794847-9543f200-3b07-11eb-89c0-dd0af8c51bdf.png" height="400">
+</p>
+
 
 ---
 
