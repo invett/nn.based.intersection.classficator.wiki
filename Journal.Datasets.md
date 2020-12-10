@@ -1,11 +1,13 @@
 # Datasets
 
 Used:
-[Alcala](#ALCALA)
+
+* [Alcala](#ALCALA)
 
 Not Used:
-[Carla](#Carla)
-[Apolloscape](#APOLLOSCAPE)
+
+* [Carla](#Carla)
+* [Apolloscape](#APOLLOSCAPE)
 
 
  check this out https://scale.com/open-datasets
