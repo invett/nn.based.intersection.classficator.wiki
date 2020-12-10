@@ -8,7 +8,32 @@ After a short investigation, we won't use this method yet
 
 ---
 
-* KITTI (otras secuencias) 
+* KITTI  
+
+ICRA 2020
+
+KITTI-2011
+├── 2011_09_30_drive_0018_sync
+├── 2011_09_30_drive_0020_sync
+├── 2011_09_30_drive_0027_sync
+├── 2011_09_30_drive_0028_sync
+├── 2011_09_30_drive_0033_sync
+├── 2011_09_30_drive_0034_sync
+├── 2011_10_03_drive_0027_sync
+└── 2011_10_03_drive_0034_sync
+
+search for other seq? redo the labelling?
+
+KITTI-360
+├── 2013_05_28_drive_0000_sync
+├── 2013_05_28_drive_0002_sync
+├── 2013_05_28_drive_0003_sync
+├── 2013_05_28_drive_0004_sync
+├── 2013_05_28_drive_0005_sync
+├── 2013_05_28_drive_0006_sync
+├── 2013_05_28_drive_0007_sync
+├── 2013_05_28_drive_0009_sync
+└── 2013_05_28_drive_0010_sync
 
 ---
 
@@ -29,6 +54,15 @@ FROM i7g4
 * Robotcar (oxford) 
 
 from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
+
+"all-year" long dataset, but the number of intersections is reduced
+
+[Oxford documentation](https://robotcar-dataset.robots.ox.ac.uk/documentation/)
+
+<p align="center">
+<img src="https://robotcar-dataset.robots.ox.ac.uk/images/route-map.png" height="400">
+</p>
+
 
 ---
 
