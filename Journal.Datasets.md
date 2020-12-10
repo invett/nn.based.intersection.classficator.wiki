@@ -11,6 +11,7 @@ Not Used:
 * [Apolloscape](#APOLLOSCAPE)
 * [Robotcar](#Robotcar)
 * [Lyft5](#Lyft5)
+* [Pandaset](#Pandaset)
 
 check this out https://scale.com/open-datasets
 
