@@ -1,14 +1,22 @@
 # Datasets
 
+Used:
+[Alcala](#ALCALA)
+
+Not Used:
+[Carla](#Carla)
+[Apolloscape](#APOLLOSCAPE)
+
+
  check this out https://scale.com/open-datasets
 
-* Carla
+# Carla
 
 After a short investigation, we won't use this method yet
 
 ---
 
-* KITTI  
+# KITTI  
 
 ICRA 2020
 
@@ -41,7 +49,7 @@ KITTI-360
 
 ---
 
-* APOLLOSCAPE
+# APOLLOSCAPE
 FROM i7g4 ``/media/RAIDONE/DATASETS/Apolloscapes/Road11/image/GZ20180310B``
 
 [Documentation](http://apolloscape.auto/) Beijing, China
@@ -55,7 +63,7 @@ Sequences have huge roads with avenues, too big
 
 ---
 
-* Argoverse
+# Argoverse
 
 [STEREO + LIDAR]
 
@@ -67,7 +75,7 @@ FROM i7g4
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train3``
 ``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train4``
 
-Images are from Miami and Pittsburgh
+Images are from Miami and Pittsburgh. Some intersections are huge but someones in Miami seem ok.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/3965650/101794531-41d1a400-3b07-11eb-8ac7-187c91393edd.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101794847-9543f200-3b07-11eb-89c0-dd0af8c51bdf.png" height="200">
@@ -91,7 +99,7 @@ from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
 
 ---
 
-* Lyft5
+# Lyft5
 
 Downloaded file is ``train.tar`` from ``perception dataset``
 
@@ -119,18 +127,18 @@ v1.0-trainval01_blobs_camera.tgz
 
 ---
 
-* Waymo 
+# Waymo 
 
 ---
 
-* Kaist
+# Kaist
 
 from the website, 
 
 ---
 
 
-* ALCALA
+# ALCALA
 
 Images from raw files are 1920x1200 - resize as needed.
 
