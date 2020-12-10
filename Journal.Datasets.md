@@ -88,7 +88,7 @@ Images are from Miami and Pittsburgh. Some intersections are huge but someones i
 
 ---
 
-* Robotcar (oxford) 
+# Robotcar (oxford) 
 
 from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
 
@@ -107,11 +107,24 @@ from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
 
 Downloaded file is ``train.tar`` from ``perception dataset``
 
+[lyft](https://self-driving.lyft.com/level5/data/)
+
 /media/ballardini/7D3AD71E1EACC626/DATASET/JournalVersion/LYFT/
 
 ** PNG to MP4
 
 Use ``generate.videos.bash``
+
+Even though some intersections are present, most of the sequences are in big avenues; not worth it
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/101796903-b9083780-3b09-11eb-893a-93ae4ab40db5.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101797828-bd812000-3b0a-11eb-8730-de6198c2430e.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101797935-d5f13a80-3b0a-11eb-8ee1-94249d2d7afc.png" height="200">
+</p>
+
+
+
+
+
 
 ---
 
