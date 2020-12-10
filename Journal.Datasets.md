@@ -49,7 +49,7 @@ FROM i7g4 ``/media/RAIDONE/DATASETS/Apolloscapes/Road11/image/GZ20180310B``
 Sequences have huge roads with avenues, too big
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/101793289-e9e66d80-3b05-11eb-8cf9-2c01a2472e41.png" height="400">
+<img src="https://user-images.githubusercontent.com/3965650/101793289-e9e66d80-3b05-11eb-8cf9-2c01a2472e41.png" height="200">
 </p>
 
 
@@ -70,8 +70,7 @@ FROM i7g4
 Images are from Miami and Pittsburgh
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/101794531-41d1a400-3b07-11eb-8ac7-187c91393edd.png" height="400">
-<img src="https://user-images.githubusercontent.com/3965650/101794847-9543f200-3b07-11eb-89c0-dd0af8c51bdf.png" height="400">
+<img src="https://user-images.githubusercontent.com/3965650/101794531-41d1a400-3b07-11eb-8ac7-187c91393edd.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101794847-9543f200-3b07-11eb-89c0-dd0af8c51bdf.png" height="200">
 </p>
 
 
@@ -86,7 +85,7 @@ from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
 [Oxford documentation](https://robotcar-dataset.robots.ox.ac.uk/documentation/)
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/3965650/101792951-94aa5c00-3b05-11eb-807d-58af3fa643f9.png" height="400">
+<img src="https://user-images.githubusercontent.com/3965650/101792951-94aa5c00-3b05-11eb-807d-58af3fa643f9.png" height="200">
 </p>
 
 
