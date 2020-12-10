@@ -4,14 +4,17 @@ Used:
 
 * [Alcala](#ALCALA)
 * [Argoverse](#Argoverse)
+* [KITTI](#KITT)
 
 Not Used:
 
-* [Carla](#Carla)
+* [KAIST](Kaist)
+* [NuScenes](#NuScenes) (\* with reserve. lot of type6 in Boston)
 * [Apolloscape](#APOLLOSCAPE)
 * [Robotcar](#Robotcar)
 * [Lyft5](#Lyft5)
 * [Pandaset](#Pandaset)
+* [Carla](#Carla)
 
 check this out https://scale.com/open-datasets
 
@@ -124,11 +127,6 @@ Even though some intersections are present, most of the sequences are in big ave
 <img src="https://user-images.githubusercontent.com/3965650/101796903-b9083780-3b09-11eb-893a-93ae4ab40db5.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101797828-bd812000-3b0a-11eb-8730-de6198c2430e.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101797935-d5f13a80-3b0a-11eb-8ee1-94249d2d7afc.png" height="200">
 </p>
 
-
-
-
-
-
 ---
 
 # Pandaset 					3 zips in download
@@ -148,10 +146,17 @@ Downloaded
 ---
 
 # NuScenes 				
-US or ASIA should be just mirrors, even thought some compressed folders have different names.
+from Boston and Singapore - [nuscenes](https://www.nuscenes.org/download) 10 parts, US or ASIA should be just mirrors, even thought some compressed folders have different names.
 
 v1.0-trainval01_blobs_camera.tgz
 /media/ballardini/7D3AD71E1EACC626/DATASET/JournalVersion/NUSCENES/
+
+Might be interesting for the TYPE-6 , 4-way, crossings. Long sequences + Boston seems good.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/101800670-cd4e3380-3b0d-11eb-8930-ba4b9328caae.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101800730-e22ac700-3b0d-11eb-80d4-11aaa953aa97.png" height="200">
+<img src="https://user-images.githubusercontent.com/3965650/101800970-2b7b1680-3b0e-11eb-87d3-1f458fee4b65.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101801415-975d7f00-3b0e-11eb-8784-c8788e0957d5.png" height="200">
+</p>
 
 ---
 
@@ -161,7 +166,14 @@ v1.0-trainval01_blobs_camera.tgz
 
 # Kaist
 
-from the website, 
+(website)[https://irap.kaist.ac.kr/dataset/]
+
+not too many small/acceptable intersections, (see maps here)[https://irap.kaist.ac.kr/dataset/download_2.html]
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/3965650/101802161-6b8ec900-3b0f-11eb-8790-6ea11e1d994d.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101802199-734e6d80-3b0f-11eb-8be5-e0bc56930f3f.png" height="200">
+<img src="https://user-images.githubusercontent.com/3965650/101802220-79dce500-3b0f-11eb-8fa1-d1bbb6142895.png" height="200"> <img src="https://user-images.githubusercontent.com/3965650/101802251-7fd2c600-3b0f-11eb-8af6-e5f11f3c2013.png" height="200">
+</p>
 
 ---
 
