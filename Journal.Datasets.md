@@ -74,10 +74,12 @@ Sequences have huge roads with avenues, too big
 65 sequences in the training for [3d tracking task](https://www.argoverse.org/tasks.html) , divided in 4 compressed parts
 
 FROM i7g4 
-``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train1`` 
-``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train2``
-``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train3``
-``/media/RAIDONE/DATASETS/ARGO/only_center_camera/train4``
+```
+/media/RAIDONE/DATASETS/ARGO/only_center_camera/train1
+/media/RAIDONE/DATASETS/ARGO/only_center_camera/train2
+/media/RAIDONE/DATASETS/ARGO/only_center_camera/train3
+/media/RAIDONE/DATASETS/ARGO/only_center_camera/train4
+```
 
 Images are from Miami and Pittsburgh. Some intersections are huge but someones in Miami seem ok.
 
