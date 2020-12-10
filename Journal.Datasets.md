@@ -13,6 +13,7 @@ After a short investigation, we won't use this method yet
 ICRA 2020
 
 KITTI-2011
+```
 ├── 2011_09_30_drive_0018_sync
 ├── 2011_09_30_drive_0020_sync
 ├── 2011_09_30_drive_0027_sync
@@ -21,10 +22,12 @@ KITTI-2011
 ├── 2011_09_30_drive_0034_sync
 ├── 2011_10_03_drive_0027_sync
 └── 2011_10_03_drive_0034_sync
+```
 
 search for other seq? redo the labelling?
 
 KITTI-360
+```
 ├── 2013_05_28_drive_0000_sync
 ├── 2013_05_28_drive_0002_sync
 ├── 2013_05_28_drive_0003_sync
@@ -34,6 +37,7 @@ KITTI-360
 ├── 2013_05_28_drive_0007_sync
 ├── 2013_05_28_drive_0009_sync
 └── 2013_05_28_drive_0010_sync
+```
 
 ---
 
@@ -60,7 +64,7 @@ from i7g4 ``/media/RAIDONE/DATASETS/oxford_img_bb``
 [Oxford documentation](https://robotcar-dataset.robots.ox.ac.uk/documentation/)
 
 <p align="center">
-<img src="https://robotcar-dataset.robots.ox.ac.uk/images/route-map.png" height="400">
+<img src="https://user-images.githubusercontent.com/3965650/101792951-94aa5c00-3b05-11eb-807d-58af3fa643f9.png" height="400">
 </p>
 
 
